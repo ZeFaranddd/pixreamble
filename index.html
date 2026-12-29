@@ -163,6 +163,34 @@ html{scrollbar-gutter:stable}
  #run,#run:hover:enabled,#run:disabled{width:100%;justify-content:center;gap:14px;font-size:clamp(1.25rem,6.4vw,1.9rem);padding:16px 0}
  #letter{padding:20px}
 }
+.note{margin-top:20px;font-size:.75rem;line-height:1.6;opacity:.6}
+.note summary{cursor:pointer;list-style:none}
+.note summary::-webkit-details-marker{display:none}
+.note p{max-width:70ch;margin-top:6px}
+@media (orientation:landscape) and (max-height:520px){
+ body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+ header{grid-column:1/-1;padding:8px 20px;flex-wrap:nowrap}
+ .lockup{display:flex;width:auto;gap:10px}
+ .brand{display:block}
+ .lockup img{width:32px}
+ .lockup h1{font-size:1.25rem}
+ .lockup p{display:none}
+ .switch{width:auto;gap:16px}
+ .switch button{flex:none;font-size:1.2rem}
+ .switch button::after{height:5px!important}
+ #stage{position:sticky;top:0;align-self:start;height:calc(100vh - 62px);height:calc(100dvh - 62px);min-height:240px;padding:8px 16px;gap:8px}
+ #drop,#drop:hover{width:100%;max-width:340px;padding:20px 16px;gap:10px}
+ #drop svg{width:48px;height:48px}
+ #drop b{font-size:1.35rem}
+ #view{max-height:calc(100vh - 180px);max-height:calc(100dvh - 180px)}
+ .acts{gap:0 20px}
+ .acts button{font-size:.85rem;padding:5px 0}
+ .acts #save{font-size:1rem;padding:5px 0;border-bottom-width:3px}
+ .dock{align-content:start;padding:8px 20px 24px 8px;gap:14px}
+ #seed{font-size:1.1rem;padding:4px 0 10px}
+ #run,#run:hover:enabled,#run:disabled{font-size:1.2rem;padding:10px 0}
+ .note{margin-top:0}
+}
 </style>
 </head>
 <body>
@@ -205,7 +233,10 @@ html{scrollbar-gutter:stable}
   <button id="run" disabled>Encode photo</button>
   <p id="warn" role="alert" hidden></p>
   <p id="status" role="status">Upload a photo first.</p>
-  <p class="note">Your photos and files are processed in your browser and never uploaded. Share encoded images as original PNG files; compressing, resizing or screenshotting breaks them. This is not strong encryption, so don’t use it for passwords or sensitive data. Only open hidden files from people you trust.</p>
+  <details class="note">
+    <summary>Stays on your device. Not strong encryption. <u>Details</u></summary>
+    <p>Your photos and files are never uploaded. Share encoded images as original PNG files, because compressing, resizing or screenshotting breaks them. Don’t use this for passwords or sensitive data, and only open hidden files from people you trust.</p>
+  </details>
 </div>
 <script>
 const $=id=>document.getElementById(id);
